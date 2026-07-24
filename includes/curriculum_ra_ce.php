@@ -89,16 +89,23 @@ function local_evalfp_save_ra(int $courseid, stdClass $data): int {
         'courseid' => $courseid,
         'code' => trim($data->code),
         'description' => trim($data->description),
-        'weight' => isset($data->weight) ? (float)$data->weight : 0,
         'timemodified' => $now,
     ];
+    if (isset($data->weight)) {
+        $record->weight = (float)$data->weight;
+    }
 
     if (!empty($data->courseraid)) {
+        // Ensure the learning outcome belongs to this course before updating it.
+        local_evalfp_get_ra($courseid, (int)$data->courseraid);
         $record->id = (int)$data->courseraid;
         $DB->update_record('local_evalfp_course_ra', $record);
         return $record->id;
     }
 
+    if (!isset($record->weight)) {
+        $record->weight = 0;
+    }
     $record->timecreated = $now;
     return (int)$DB->insert_record('local_evalfp_course_ra', $record);
 }
