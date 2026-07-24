@@ -395,6 +395,22 @@ function local_evalfp_save_coursemodule_curriculum_links(int $courseid, int $cmi
     $cmid = (int)$cmid;
     $newselected = optional_param_array('evalfp_ce', [], PARAM_INT);
     $newselected = array_values(array_unique(array_filter(array_map('intval', $newselected))));
+    // Keep only criteria that actually belong to this course's curriculum, so a
+    // forged evalfp_ce[] id cannot link a grade item to a criterion of another course.
+    if (!empty($newselected)) {
+        [$insql, $inparams] = $DB->get_in_or_equal($newselected, SQL_PARAMS_NAMED, 'ce');
+        $inparams['courseid'] = $courseid;
+        $validids = $DB->get_fieldset_sql(
+            "SELECT ce.id
+               FROM {local_evalfp_course_ce} ce
+               JOIN {local_evalfp_course_ra} ra ON ra.id = ce.courseraid
+              WHERE ce.id $insql
+                AND ra.courseid = :courseid",
+            $inparams
+        );
+        $validids = array_map('intval', $validids);
+        $newselected = array_values(array_intersect($newselected, $validids));
+    }
     $gradeitem = local_evalfp_get_gradeitem_for_cmid($courseid, (int)$cmid);
 
     if ($gradeitem) {

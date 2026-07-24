@@ -200,6 +200,8 @@ function local_evalfp_save_ce(int $courseraid, stdClass $data): int {
     }
 
     if (!empty($data->courseceid)) {
+        // Ensure the criterion belongs to this learning outcome before updating it.
+        local_evalfp_get_ce($courseraid, (int)$data->courseceid);
         $record->id = (int)$data->courseceid;
         $DB->update_record('local_evalfp_course_ce', $record);
         return $record->id;

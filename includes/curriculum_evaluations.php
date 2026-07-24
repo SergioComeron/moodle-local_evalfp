@@ -269,6 +269,8 @@ function local_evalfp_save_evaluation(int $courseid, stdClass $data): int {
     ];
 
     if (!empty($data->id)) {
+        // Ensure the evaluation belongs to this course before updating it.
+        local_evalfp_get_evaluation($courseid, (int)$data->id);
         $record->id = (int)$data->id;
         $DB->update_record('local_evalfp_course_evaluation', $record);
         if ($type === LOCAL_EVALFP_EVALUATION_TYPE_FINAL) {
