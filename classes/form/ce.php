@@ -45,7 +45,7 @@ class ce extends \moodleform {
         if (!empty($this->_customdata['ra'])) {
             $ra = $this->_customdata['ra'];
             $displayra = \local_evalfp_format_ra_code($ra);
-            $rahtml = \html_writer::span($displayra, 'badge badge-primary mr-2') . format_string($ra->description);
+            $rahtml = \html_writer::span($displayra, 'badge badge-primary bg-primary mr-2 me-2') . format_string($ra->description);
             $mform->addElement('static', 'ra_context', get_string('form_ra_description', 'local_evalfp'), $rahtml);
         }
 

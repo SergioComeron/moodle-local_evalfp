@@ -550,7 +550,7 @@ function local_evalfp_ra_ce_import_render_preview(array $parsed): string {
     echo html_writer::end_tag('thead');
     echo html_writer::start_tag('tbody');
     foreach ($parsed['items'] as $item) {
-        $typebadge = $item['type'] === 'ra' ? 'badge badge-primary' : 'badge badge-secondary';
+        $typebadge = $item['type'] === 'ra' ? 'badge badge-primary bg-primary' : 'badge badge-secondary bg-secondary';
         $racode = local_evalfp_format_ra_code((object)['code' => $item['ra']]);
         $cecode = $item['type'] === 'ce' ? local_evalfp_format_ce_code($item['ra'], $item['ce']) : '';
         echo html_writer::start_tag('tr');

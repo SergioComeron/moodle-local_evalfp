@@ -181,11 +181,11 @@ function local_evalfp_render_course_tertiary_navigation(
 
     $selected = local_evalfp_get_active_course_menu_item($courseid, $active);
     $selectmenu = new \core\output\select_menu('local_evalfp_navigation', $menu, $selected['url']->out(false));
-    $selectmenu->set_label(get_string('pluginname', 'local_evalfp'), ['class' => 'sr-only']);
+    $selectmenu->set_label(get_string('pluginname', 'local_evalfp'), ['class' => 'sr-only visually-hidden']);
 
     $selector = $OUTPUT->render_from_template('core/tertiary_navigation_selector', $selectmenu->export_for_template($OUTPUT));
 
-    $pluginlabel = html_writer::span(get_string('pluginname', 'local_evalfp'), 'text-muted font-weight-normal');
+    $pluginlabel = html_writer::span(get_string('pluginname', 'local_evalfp'), 'text-muted font-weight-normal fw-normal');
     $content = html_writer::tag('div', $pluginlabel, ['class' => 'navitem align-self-center']);
     $content .= html_writer::tag('div', '', ['class' => 'navitem-divider']);
     $content .= html_writer::tag('div', $selector, ['class' => 'navitem']);

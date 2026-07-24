@@ -55,7 +55,7 @@ function local_evalfp_render_assessment_summary_table(
     ]);
     foreach ($ras as $ra) {
         $label = local_evalfp_format_ra_label($ra->code);
-        echo html_writer::tag('th', html_writer::span($label, 'badge badge-primary', [
+        echo html_writer::tag('th', html_writer::span($label, 'badge badge-primary bg-primary', [
             'title' => format_string($ra->description),
         ]), [
             'class' => 'text-center align-middle text-nowrap px-4',
@@ -87,10 +87,10 @@ function local_evalfp_render_assessment_summary_table(
             ],
         ]);
         $usercell = html_writer::div(
-            $OUTPUT->user_picture($u, ['size' => 35]) . html_writer::div($userlink, 'ml-2 text-truncate'),
+            $OUTPUT->user_picture($u, ['size' => 35]) . html_writer::div($userlink, 'ml-2 ms-2 text-truncate'),
             'd-flex align-items-center overflow-hidden'
         );
-        echo html_writer::tag('th', $usercell, ['class' => 'align-middle font-weight-normal', 'scope' => 'row']);
+        echo html_writer::tag('th', $usercell, ['class' => 'align-middle font-weight-normal fw-normal', 'scope' => 'row']);
         echo html_writer::tag('td', $useractions, ['class' => 'align-middle text-center']);
 
         foreach ($ras as $ra) {
@@ -141,11 +141,11 @@ function local_evalfp_render_individual_assessment_report_from_vm(
 
     $baseurluser = new moodle_url('/local/evalfp/course/assessment/user.php', ['courseid' => $courseid] + $selectedparams);
     $selectuser = new single_select($baseurluser, 'userid', $vm['users'], $userid, null);
-    $selectuser->set_label(get_string('common_user', 'local_evalfp'), ['class' => 'mr-2']);
+    $selectuser->set_label(get_string('common_user', 'local_evalfp'), ['class' => 'mr-2 me-2']);
 
     $baseurleval = new moodle_url('/local/evalfp/course/assessment/user.php', ['courseid' => $courseid, 'userid' => $userid]);
     $selecteval = new single_select($baseurleval, 'evaluationid', $vm['evaloptions'], $evaluationid, null);
-    $selecteval->set_label(get_string('common_evaluation_period', 'local_evalfp'), ['class' => 'mr-2']);
+    $selecteval->set_label(get_string('common_evaluation_period', 'local_evalfp'), ['class' => 'mr-2 me-2']);
 
     $controls = html_writer::tag('div', $OUTPUT->render($selectuser), ['class' => 'navitem align-self-center']) .
         html_writer::tag('div', '', ['class' => 'navitem-divider']) .
@@ -201,25 +201,25 @@ function local_evalfp_render_individual_assessment_report_from_vm(
         $evaluationtype = (int)$vm['evaluation']->type;
         $evaluationdates = local_evalfp_format_evaluation_compact_date_range($vm['evaluation']);
         if ($evaluationdates !== '') {
-            $evaluationdetails .= html_writer::span(' | ' . s($evaluationdates), 'ml-1');
+            $evaluationdetails .= html_writer::span(' | ' . s($evaluationdates), 'ml-1 ms-1');
         }
         $evaluationbadge = html_writer::span(
             local_evalfp_get_evaluation_type_label($evaluationtype),
-            local_evalfp_get_evaluation_type_badge_class($evaluationtype) . ' ml-2'
+            local_evalfp_get_evaluation_type_badge_class($evaluationtype) . ' ml-2 ms-2'
         );
     }
 
     $contextinfo = html_writer::div(
         html_writer::tag('h4', fullname($user), ['class' => 'mb-2']) .
             html_writer::div(
-                html_writer::span(get_string('course'), 'small text-muted font-weight-bold text-uppercase mr-2') .
+                html_writer::span(get_string('course'), 'small text-muted font-weight-bold fw-bold text-uppercase mr-2 me-2') .
                     html_writer::span(format_string($course->fullname)),
                 'mb-1'
             ) .
             html_writer::div(
                 html_writer::span(
                     get_string('common_evaluation_period', 'local_evalfp'),
-                    'small text-muted font-weight-bold text-uppercase mr-2'
+                    'small text-muted font-weight-bold fw-bold text-uppercase mr-2 me-2'
                 ) .
                     $evaluationdetails .
                     $evaluationbadge
@@ -227,15 +227,15 @@ function local_evalfp_render_individual_assessment_report_from_vm(
             html_writer::div(
                 html_writer::span(
                     get_string('page_assessment_individual_total', 'local_evalfp'),
-                    'small text-muted font-weight-bold text-uppercase mr-2'
+                    'small text-muted font-weight-bold fw-bold text-uppercase mr-2 me-2'
                 ) .
                     html_writer::span(
                         local_evalfp_format_grade_summary($vm['total'] ?? null),
-                        local_evalfp_get_grade_text_class($vm['total'] ?? null) . ' font-weight-bold'
+                        local_evalfp_get_grade_text_class($vm['total'] ?? null) . ' font-weight-bold fw-bold'
                     ),
                 'mt-1'
             ),
-        'ml-3 flex-grow-1'
+        'ml-3 ms-3 flex-grow-1'
     );
     $userinfo = html_writer::div(
         $OUTPUT->user_picture($user, ['size' => 35, 'link' => false]) . $contextinfo,
@@ -245,13 +245,13 @@ function local_evalfp_render_individual_assessment_report_from_vm(
     $achievementinfo = '';
     if ($vm['ras']) {
         $achievementinfo .= html_writer::start_div('d-flex align-items-center mb-1 mw-50');
-        $achievementinfo .= html_writer::span('RA', 'badge badge-primary mr-3 invisible');
+        $achievementinfo .= html_writer::span('RA', 'badge badge-primary bg-primary mr-3 me-3 invisible');
         $achievementinfo .= html_writer::start_div('d-flex justify-content-between flex-grow-1 small text-muted px-2');
         foreach ([0, 25, 50, 75, 100] as $tick) {
             $achievementinfo .= html_writer::span($tick . '%');
         }
         $achievementinfo .= html_writer::end_div();
-        $achievementinfo .= html_writer::span('100%', 'ml-3 text-nowrap font-weight-bold invisible');
+        $achievementinfo .= html_writer::span('100%', 'ml-3 ms-3 text-nowrap font-weight-bold fw-bold invisible');
         $achievementinfo .= html_writer::end_div();
         foreach ($vm['ras'] as $ra) {
             $value = $ra['media'];
@@ -272,11 +272,11 @@ function local_evalfp_render_individual_assessment_report_from_vm(
                 ]
             );
             $achievementinfo .= html_writer::start_div('d-flex align-items-center mb-2');
-            $achievementinfo .= html_writer::span($label, 'badge badge-primary mr-2');
+            $achievementinfo .= html_writer::span($label, 'badge badge-primary bg-primary mr-2 me-2');
             $achievementinfo .= html_writer::div($bar, 'progress flex-grow-1');
             $achievementinfo .= html_writer::span(
                 local_evalfp_format_percent_stable($value),
-                local_evalfp_get_grade_text_class($value) . ' mx-2 text-nowrap font-weight-bold'
+                local_evalfp_get_grade_text_class($value) . ' mx-2 text-nowrap font-weight-bold fw-bold'
             );
             $achievementinfo .= html_writer::end_div();
         }
@@ -292,8 +292,8 @@ function local_evalfp_render_individual_assessment_report_from_vm(
     foreach ($vm['ras'] as $ra) {
         $out .= html_writer::start_div('card mb-3');
         $out .= html_writer::start_div('card-header');
-        $out .= html_writer::span(local_evalfp_format_ra_label($ra['code']), 'badge badge-primary mr-2') .
-            html_writer::span(format_string($ra['description']), 'font-weight-bold');
+        $out .= html_writer::span(local_evalfp_format_ra_label($ra['code']), 'badge badge-primary bg-primary mr-2 me-2') .
+            html_writer::span(format_string($ra['description']), 'font-weight-bold fw-bold');
         $out .= html_writer::end_div();
 
         if ($ra['empty']) {
@@ -305,12 +305,12 @@ function local_evalfp_render_individual_assessment_report_from_vm(
             $out .= html_writer::start_div('list-group list-group-flush');
             foreach ($ra['ces'] as $ce) {
                 $weightlabel = local_evalfp_format_percent($ce['weight']);
-                $ceheading = html_writer::span(s($ce['code']), 'badge badge-secondary mr-2') .
+                $ceheading = html_writer::span(s($ce['code']), 'badge badge-secondary bg-secondary mr-2 me-2') .
                     html_writer::span(s($ce['description'])) .
-                    html_writer::span(s($weightlabel), 'badge badge-light border ml-2');
+                    html_writer::span(s($weightlabel), 'badge badge-light bg-light text-dark border ml-2 ms-2');
                 $cegrade = html_writer::span(
                     local_evalfp_format_grade_out_of_ten($ce['media']),
-                    local_evalfp_get_grade_text_class($ce['media']) . ' float-right ml-3 text-nowrap'
+                    local_evalfp_get_grade_text_class($ce['media']) . ' float-right float-end ml-3 ms-3 text-nowrap'
                 );
                 $summary = $cegrade . $ceheading;
 
@@ -321,8 +321,8 @@ function local_evalfp_render_individual_assessment_report_from_vm(
 
                 // Render the collapsible details for evidences.
                 $out .= html_writer::start_tag('details', ['class' => 'list-group-item py-2']);
-                $out .= html_writer::tag('summary', $summary, ['class' => 'font-weight-normal clearfix']);
-                $out .= html_writer::start_tag('ul', ['class' => 'list-unstyled my-2 ml-4']);
+                $out .= html_writer::tag('summary', $summary, ['class' => 'font-weight-normal fw-normal clearfix']);
+                $out .= html_writer::start_tag('ul', ['class' => 'list-unstyled my-2 ml-4 ms-4']);
                 foreach ($ce['evidences'] as $evidence) {
                     $evidencecontent = $evidence['iconhtml'] . html_writer::span($evidence['linkhtml'], 'small');
                     $out .= html_writer::tag(
@@ -335,7 +335,7 @@ function local_evalfp_render_individual_assessment_report_from_vm(
                 $out .= html_writer::end_tag('details');
             }
 
-            $out .= html_writer::start_div('list-group-item d-flex justify-content-between font-weight-bold');
+            $out .= html_writer::start_div('list-group-item d-flex justify-content-between font-weight-bold fw-bold');
             $out .= html_writer::span(
                 get_string('page_assessment_ra_total', 'local_evalfp', local_evalfp_format_ra_label($ra['code']))
             );

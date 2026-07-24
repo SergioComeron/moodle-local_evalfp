@@ -108,7 +108,7 @@ function local_evalfp_format_grade_badge(?float $val): string {
     if ($val === null) {
         return html_writer::span('&ndash;', 'text-muted');
     }
-    return html_writer::span(local_evalfp_format_percent($val), local_evalfp_get_grade_text_class($val) . ' font-weight-bold');
+    return html_writer::span(local_evalfp_format_percent($val), local_evalfp_get_grade_text_class($val) . ' font-weight-bold fw-bold');
 }
 
 /**
@@ -147,7 +147,7 @@ function local_evalfp_format_grade_out_of_ten(?float $val): string {
  * @return string Formatted raw grade.
  */
 function local_evalfp_format_raw_grade($finalgrade, ?float $grademax, ?float $achievement = null): string {
-    $attributes = ['class' => 'badge badge-light border ml-2'];
+    $attributes = ['class' => 'badge badge-light bg-light text-dark border ml-2 ms-2'];
     if ($achievement !== null) {
         $attributes['title'] = get_string(
             'page_assessment_normalised_achievement',

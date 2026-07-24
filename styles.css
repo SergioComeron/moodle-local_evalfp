@@ -23,7 +23,8 @@
     height: 2.75rem;
 }
 
-.local-evalfp-matrix .custom-select-sm {
+.local-evalfp-matrix .custom-select-sm,
+.local-evalfp-matrix .form-select-sm {
     min-width: 6.25rem;
 }
 

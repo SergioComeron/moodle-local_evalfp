@@ -231,7 +231,7 @@ function local_evalfp_render_curriculum_evidence_matrix(int $courseid, array $ev
             }
             echo html_writer::tag(
                 'th',
-                html_writer::span(local_evalfp_format_ce_code($ra['code'], $ce->cecode), 'badge badge-secondary', [
+                html_writer::span(local_evalfp_format_ce_code($ra['code'], $ce->cecode), 'badge badge-secondary bg-secondary', [
                     'title' => format_string($ce->cedescription),
                 ]),
                 [
@@ -275,7 +275,7 @@ function local_evalfp_render_curriculum_evidence_matrix(int $courseid, array $ev
             'local-evalfp-matrix-col-evidence',
             'local-evalfp-matrix-z-left',
         ];
-        $evidencecellclasses[] = $iscategory ? 'font-weight-bold' : 'font-weight-normal';
+        $evidencecellclasses[] = $iscategory ? 'font-weight-bold fw-bold' : 'font-weight-normal fw-normal';
 
         echo html_writer::tag('th', $evidencecell, [
             'scope' => 'row',
@@ -292,7 +292,7 @@ function local_evalfp_render_curriculum_evidence_matrix(int $courseid, array $ev
             (int)($existingevaluations[$gradeitemid] ?? 0),
             false,
             [
-                'class' => 'custom-select custom-select-sm',
+                'class' => 'custom-select custom-select-sm form-select form-select-sm',
                 'aria-label' => get_string('common_evaluation_period', 'local_evalfp'),
             ]
         );

@@ -61,7 +61,7 @@ if (!$ces) {
         $code = local_evalfp_format_ce_code($cen->racode, $cen->code);
         $weightinfo = html_writer::span(
             local_evalfp_format_percent((float)($cen->weight ?? 0)),
-            'badge badge-light border ml-2'
+            'badge badge-light bg-light text-dark border ml-2 ms-2'
         );
 
         $linked = $byce[(int)$cen->id] ?? [];
@@ -71,9 +71,9 @@ if (!$ces) {
         echo html_writer::start_div('list-group mb-3');
         echo html_writer::start_div($headerclass);
         echo html_writer::div(
-            html_writer::span($code, 'badge badge-secondary mr-2') .
-                html_writer::span(format_string($cen->description), 'font-weight-bold'),
-            'pr-3'
+            html_writer::span($code, 'badge badge-secondary bg-secondary mr-2 me-2') .
+                html_writer::span(format_string($cen->description), 'font-weight-bold fw-bold'),
+            'pr-3 pe-3'
         );
         echo html_writer::div($weightinfo, 'text-nowrap');
         echo html_writer::end_div();
@@ -93,7 +93,7 @@ if (!$ces) {
                 $evidencelink = local_evalfp_format_evidence_link($evidence, $evidenceattributes);
                 echo html_writer::div(
                     html_writer::div(
-                        $evidence->iconhtml . html_writer::div($evidencelink, 'text-truncate ml-2'),
+                        $evidence->iconhtml . html_writer::div($evidencelink, 'text-truncate ml-2 ms-2'),
                         'd-flex align-items-center flex-grow-1 overflow-hidden'
                     ),
                     'list-group-item d-flex align-items-center'

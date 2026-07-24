@@ -451,8 +451,8 @@ function local_evalfp_render_ce_weights_form(int $courseid, array $ras, array $c
         $raid = (int)$ra->id;
         $ces = $cesbyra[$raid] ?? [];
         $displaycode = local_evalfp_format_ra_code($ra);
-        $raheading = html_writer::span(format_string($displaycode), 'badge badge-primary mr-2') .
-            html_writer::span(format_string($ra->description), 'font-weight-bold');
+        $raheading = html_writer::span(format_string($displaycode), 'badge badge-primary bg-primary mr-2 me-2') .
+            html_writer::span(format_string($ra->description), 'font-weight-bold fw-bold');
 
         echo html_writer::tag('p', $raheading, ['class' => 'mb-3']);
 
@@ -470,7 +470,7 @@ function local_evalfp_render_ce_weights_form(int $courseid, array $ras, array $c
         echo html_writer::tag('th', get_string('form_ce_description', 'local_evalfp'), ['scope' => 'col']);
         echo html_writer::tag('th', get_string('common_weight', 'local_evalfp'), [
             'scope' => 'col',
-            'class' => 'text-right text-nowrap',
+            'class' => 'text-right text-end text-nowrap',
             'style' => 'width: 10rem;',
         ]);
         echo html_writer::end_tag('tr');
@@ -487,7 +487,7 @@ function local_evalfp_render_ce_weights_form(int $courseid, array $ras, array $c
             $input = html_writer::start_div('input-group input-group-sm justify-content-end flex-nowrap');
             $input .= html_writer::empty_tag('input', [
                 'type' => 'text',
-                'class' => 'form-control text-right w-auto' . (isset($errors[$ce->id]) ? ' is-invalid' : ''),
+                'class' => 'form-control text-right text-end w-auto' . (isset($errors[$ce->id]) ? ' is-invalid' : ''),
                 'id' => $inputid,
                 'name' => 'weights[' . (int)$ce->id . ']',
                 'value' => $value,
@@ -496,31 +496,31 @@ function local_evalfp_render_ce_weights_form(int $courseid, array $ras, array $c
                 'aria-label' => get_string('form_ce_weight_for', 'local_evalfp', $displayce),
                 'data-local-evalfp-ce-weight-input' => '1',
             ]);
-            $input .= html_writer::div(html_writer::span('%', 'input-group-text'), 'input-group-append');
+            $input .= html_writer::span('%', 'input-group-text');
             $input .= html_writer::end_div();
             if (isset($errors[$ce->id])) {
-                $input .= html_writer::div($errors[$ce->id], 'invalid-feedback d-block text-right');
+                $input .= html_writer::div($errors[$ce->id], 'invalid-feedback d-block text-right text-end');
             }
 
             echo html_writer::start_tag('tr');
             echo html_writer::tag(
                 'td',
-                html_writer::span(format_string($displayce), 'badge badge-secondary mr-2') .
+                html_writer::span(format_string($displayce), 'badge badge-secondary bg-secondary mr-2 me-2') .
                     html_writer::span(format_string($ce->description)),
                 ['class' => 'align-middle']
             );
-            echo html_writer::tag('td', $input, ['class' => 'align-middle text-right text-nowrap']);
+            echo html_writer::tag('td', $input, ['class' => 'align-middle text-right text-end text-nowrap']);
             echo html_writer::end_tag('tr');
         }
         echo html_writer::end_tag('tbody');
 
-        $totalclass = round($total, 2) === 100.0 ? 'badge badge-success' : 'badge badge-warning';
+        $totalclass = round($total, 2) === 100.0 ? 'badge badge-success bg-success' : 'badge badge-warning bg-warning text-dark';
         echo html_writer::start_tag('tfoot');
         echo html_writer::start_tag('tr');
-        echo html_writer::tag('th', get_string('total', 'grades'), ['class' => 'text-right align-middle']);
+        echo html_writer::tag('th', get_string('total', 'grades'), ['class' => 'text-right text-end align-middle']);
         echo html_writer::tag('th', html_writer::span(local_evalfp_format_percent($total), $totalclass, [
             'data-local-evalfp-ce-weight-total' => '1',
-        ]), ['class' => 'text-right align-middle']);
+        ]), ['class' => 'text-right text-end align-middle']);
         echo html_writer::end_tag('tr');
         echo html_writer::end_tag('tfoot');
         echo html_writer::end_tag('table');
@@ -583,9 +583,9 @@ function local_evalfp_render_ra_ce_list(int $courseid, array $results, array $ce
             'list-group-item bg-light d-flex align-items-center justify-content-between py-2'
         );
         echo html_writer::div(
-            html_writer::span(format_string($displaycode), 'badge badge-primary mr-2') .
-                html_writer::span(format_string($ra->description), 'font-weight-bold'),
-            'pr-3'
+            html_writer::span(format_string($displaycode), 'badge badge-primary bg-primary mr-2 me-2') .
+                html_writer::span(format_string($ra->description), 'font-weight-bold fw-bold'),
+            'pr-3 pe-3'
         );
         echo html_writer::div($raactions, 'text-center text-nowrap');
         echo html_writer::end_div();
@@ -622,9 +622,9 @@ function local_evalfp_render_ra_ce_list(int $courseid, array $results, array $ce
             ]);
 
             $cecontent = html_writer::div(
-                html_writer::span(format_string($displayce), 'badge badge-secondary mr-2 text-nowrap') .
+                html_writer::span(format_string($displayce), 'badge badge-secondary bg-secondary mr-2 me-2 text-nowrap') .
                     html_writer::span(format_string($ce->description)),
-                'd-flex align-items-center flex-grow-1 pr-3'
+                'd-flex align-items-center flex-grow-1 pr-3 pe-3'
             );
 
             echo html_writer::div(
@@ -665,7 +665,7 @@ function local_evalfp_render_ra_weights_form(int $courseid, array $ras, array $e
     echo html_writer::tag('th', get_string(
         'common_weight',
         'local_evalfp'
-    ), ['scope' => 'col', 'class' => 'text-right text-nowrap', 'style' => 'width: 10rem;']);
+    ), ['scope' => 'col', 'class' => 'text-right text-end text-nowrap', 'style' => 'width: 10rem;']);
     echo html_writer::end_tag('tr');
     echo html_writer::end_tag('thead');
 
@@ -680,7 +680,7 @@ function local_evalfp_render_ra_weights_form(int $courseid, array $ras, array $e
         $input = html_writer::start_div('input-group input-group-sm justify-content-end flex-nowrap');
         $input .= html_writer::empty_tag('input', [
             'type' => 'text',
-            'class' => 'form-control text-right w-auto' . (isset($errors[$ra->id]) ? ' is-invalid' : ''),
+            'class' => 'form-control text-right text-end w-auto' . (isset($errors[$ra->id]) ? ' is-invalid' : ''),
             'id' => $inputid,
             'name' => 'weights[' . (int)$ra->id . ']',
             'value' => $value,
@@ -689,31 +689,31 @@ function local_evalfp_render_ra_weights_form(int $courseid, array $ras, array $e
             'aria-label' => get_string('form_ra_weight_for', 'local_evalfp', $displaycode),
             'data-local-evalfp-ra-weight-input' => '1',
         ]);
-        $input .= html_writer::div(html_writer::span('%', 'input-group-text'), 'input-group-append');
+        $input .= html_writer::span('%', 'input-group-text');
         $input .= html_writer::end_div();
         if (isset($errors[$ra->id])) {
-            $input .= html_writer::div($errors[$ra->id], 'invalid-feedback d-block text-right');
+            $input .= html_writer::div($errors[$ra->id], 'invalid-feedback d-block text-right text-end');
         }
 
         echo html_writer::start_tag('tr');
         echo html_writer::tag(
             'td',
-            html_writer::span(format_string($displaycode), 'badge badge-primary mr-2') .
+            html_writer::span(format_string($displaycode), 'badge badge-primary bg-primary mr-2 me-2') .
                 html_writer::span(format_string($ra->description)),
             ['class' => 'align-middle']
         );
-        echo html_writer::tag('td', $input, ['class' => 'align-middle text-right text-nowrap']);
+        echo html_writer::tag('td', $input, ['class' => 'align-middle text-right text-end text-nowrap']);
         echo html_writer::end_tag('tr');
     }
     echo html_writer::end_tag('tbody');
 
-    $totalclass = round($total, 2) === 100.0 ? 'badge badge-success' : 'badge badge-warning';
+    $totalclass = round($total, 2) === 100.0 ? 'badge badge-success bg-success' : 'badge badge-warning bg-warning text-dark';
     echo html_writer::start_tag('tfoot');
     echo html_writer::start_tag('tr');
-    echo html_writer::tag('th', get_string('total', 'grades'), ['class' => 'text-right align-middle']);
+    echo html_writer::tag('th', get_string('total', 'grades'), ['class' => 'text-right text-end align-middle']);
     echo html_writer::tag('th', html_writer::span(rtrim(rtrim(sprintf('%.2f', $total), '0'), '.') . '%', $totalclass, [
         'data-local-evalfp-ra-weight-total' => '1',
-    ]), ['class' => 'text-right align-middle']);
+    ]), ['class' => 'text-right text-end align-middle']);
     echo html_writer::end_tag('tr');
     echo html_writer::end_tag('tfoot');
     echo html_writer::end_tag('table');

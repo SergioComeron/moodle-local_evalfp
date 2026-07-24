@@ -56,7 +56,7 @@ $pageactions = html_writer::div(
     html_writer::link(
         new moodle_url('/local/evalfp/course/curriculum/ra_ce_import.php', ['courseid' => $courseid]),
         get_string('common_import', 'local_evalfp'),
-        ['class' => 'btn btn-outline-secondary mr-2']
+        ['class' => 'btn btn-outline-secondary mr-2 me-2']
     ) . html_writer::link(
         new moodle_url('/local/evalfp/course/curriculum/ra_edit.php', ['courseid' => $courseid]),
         get_string('page_curriculum_add_ra', 'local_evalfp'),

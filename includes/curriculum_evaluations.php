@@ -327,13 +327,13 @@ function local_evalfp_get_evaluations(int $courseid, bool $directassignableonly 
  */
 function local_evalfp_get_evaluation_type_badge_class(int $type): string {
     if ($type === LOCAL_EVALFP_EVALUATION_TYPE_FINAL) {
-        return 'badge badge-primary';
+        return 'badge badge-primary bg-primary';
     }
     if ($type === LOCAL_EVALFP_EVALUATION_TYPE_EXTRAORDINARY) {
-        return 'badge badge-warning';
+        return 'badge badge-warning bg-warning text-dark';
     }
 
-    return 'badge badge-secondary';
+    return 'badge badge-secondary bg-secondary';
 }
 
 /**

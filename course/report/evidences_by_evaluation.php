@@ -67,10 +67,10 @@ if (!$evaluations) {
             'list-group-item bg-light d-flex align-items-start justify-content-between'
         );
         echo html_writer::div(
-            html_writer::span(format_string($evaluation->code), 'badge badge-light border mr-2') .
-                html_writer::span(format_string($evaluation->description), 'font-weight-bold') .
-                html_writer::span(local_evalfp_get_evaluation_type_label($type), $typebadgeclass . ' ml-2'),
-            'pr-3'
+            html_writer::span(format_string($evaluation->code), 'badge badge-light bg-light text-dark border mr-2 me-2') .
+                html_writer::span(format_string($evaluation->description), 'font-weight-bold fw-bold') .
+                html_writer::span(local_evalfp_get_evaluation_type_label($type), $typebadgeclass . ' ml-2 ms-2'),
+            'pr-3 pe-3'
         );
         echo html_writer::div(local_evalfp_format_evaluation_range($evaluation), 'text-muted small text-nowrap');
         echo html_writer::end_div();
@@ -89,7 +89,7 @@ if (!$evaluations) {
                 $evidencelink = local_evalfp_format_evidence_link($evidence, $evidenceattributes);
                 echo html_writer::div(
                     html_writer::div(
-                        $evidence->iconhtml . html_writer::div($evidencelink, 'text-truncate ml-2'),
+                        $evidence->iconhtml . html_writer::div($evidencelink, 'text-truncate ml-2 ms-2'),
                         'd-flex align-items-center flex-grow-1 overflow-hidden'
                     ),
                     'list-group-item d-flex align-items-center'

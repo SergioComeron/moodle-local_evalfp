@@ -130,25 +130,25 @@ function local_evalfp_render_coursemodule_curriculum_block(int $courseid, int $c
     }
 
     $content = html_writer::tag('summary', get_string('coursemodule_curriculum_title', 'local_evalfp'), [
-        'class' => 'font-weight-bold pb-2 mb-2',
+        'class' => 'font-weight-bold fw-bold pb-2 mb-2',
     ]);
     $content .= html_writer::start_div('pb-2');
 
     foreach ($groups as $ra) {
         $ces = '';
         foreach ($ra['ces'] as $ce) {
-            $ces .= html_writer::span(local_evalfp_format_ce_code($ra['code'], $ce->cecode), 'badge badge-secondary mr-2 mb-1', [
+            $ces .= html_writer::span(local_evalfp_format_ce_code($ra['code'], $ce->cecode), 'badge badge-secondary bg-secondary mr-2 me-2 mb-1', [
                 'title' => format_string($ce->cedescription),
             ]);
         }
 
         $content .= html_writer::start_div('mb-3');
         $content .= html_writer::div(
-            html_writer::span(local_evalfp_format_ra_label($ra['code']), 'badge badge-primary mr-2') .
-                html_writer::span(format_string($ra['description']), 'font-weight-normal'),
+            html_writer::span(local_evalfp_format_ra_label($ra['code']), 'badge badge-primary bg-primary mr-2 me-2') .
+                html_writer::span(format_string($ra['description']), 'font-weight-normal fw-normal'),
             'mb-1'
         );
-        $content .= html_writer::div($ces, 'pl-4');
+        $content .= html_writer::div($ces, 'pl-4 ps-4');
         $content .= html_writer::end_div();
     }
 
@@ -342,7 +342,7 @@ function local_evalfp_add_coursemodule_curriculum_elements(int $courseid, Moodle
     foreach ($groups as $ra) {
         $html .= html_writer::start_div('form-group row py-3 border-top mb-0');
 
-        $rahtml = html_writer::span(local_evalfp_format_ra_label($ra['code']), 'badge badge-primary mr-2') .
+        $rahtml = html_writer::span(local_evalfp_format_ra_label($ra['code']), 'badge badge-primary bg-primary mr-2 me-2') .
             html_writer::span(format_string($ra['description']));
         $html .= html_writer::div($rahtml, 'col-md-3 col-form-label pt-0');
 
@@ -366,7 +366,7 @@ function local_evalfp_add_coursemodule_curriculum_elements(int $courseid, Moodle
             $html .= html_writer::empty_tag('input', $attributes);
             $html .= html_writer::tag(
                 'label',
-                html_writer::span(local_evalfp_format_ce_code($ra['code'], $ce->cecode), 'badge badge-secondary mr-2') .
+                html_writer::span(local_evalfp_format_ce_code($ra['code'], $ce->cecode), 'badge badge-secondary bg-secondary mr-2 me-2') .
                     html_writer::span(format_string($ce->cedescription)),
                 ['class' => 'form-check-label', 'for' => $inputid]
             );

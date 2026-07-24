@@ -63,7 +63,7 @@ if (!$ras) {
         $weightinfo = !empty($ra->weight)
             ? html_writer::span(
                 rtrim(rtrim(sprintf('%.2f', (float)$ra->weight), '0'), '.') . '%',
-                'badge badge-light border ml-2'
+                'badge badge-light bg-light text-dark border ml-2 ms-2'
             )
             : '';
 
@@ -72,9 +72,9 @@ if (!$ras) {
             'list-group-item bg-light d-flex align-items-start justify-content-between'
         );
         echo html_writer::div(
-            html_writer::span(format_string($displaycode), 'badge badge-primary mr-2') .
-                html_writer::span(format_string($ra->description), 'font-weight-bold'),
-            'pr-3'
+            html_writer::span(format_string($displaycode), 'badge badge-primary bg-primary mr-2 me-2') .
+                html_writer::span(format_string($ra->description), 'font-weight-bold fw-bold'),
+            'pr-3 pe-3'
         );
         echo html_writer::div($weightinfo, 'text-nowrap');
         echo html_writer::end_div();
@@ -95,7 +95,7 @@ if (!$ras) {
                 $weightbadge = ($weight !== null && $weight > 0)
                     ? html_writer::span(
                         rtrim(rtrim(sprintf('%.2f', $weight), '0'), '.') . '%',
-                        'badge badge-light border'
+                        'badge badge-light bg-light text-dark border'
                     )
                     : '';
 
@@ -105,12 +105,12 @@ if (!$ras) {
                 ];
                 $evidencelink = local_evalfp_format_evidence_link($evidence, $evidenceattributes);
                 $evidencecontent = html_writer::div(
-                    $evidence->iconhtml . html_writer::div($evidencelink, 'text-truncate ml-2'),
+                    $evidence->iconhtml . html_writer::div($evidencelink, 'text-truncate ml-2 ms-2'),
                     'd-flex align-items-center flex-grow-1 overflow-hidden'
                 );
 
                 echo html_writer::div(
-                    $evidencecontent . html_writer::div($weightbadge, 'text-nowrap ml-3'),
+                    $evidencecontent . html_writer::div($weightbadge, 'text-nowrap ml-3 ms-3'),
                     'list-group-item d-flex align-items-center justify-content-between'
                 );
             }

@@ -51,7 +51,7 @@ echo html_writer::empty_tag('img', [
     'alt' => '',
     'width' => 32,
     'height' => 32,
-    'class' => 'mr-3',
+    'class' => 'mr-3 me-3',
 ]);
 echo html_writer::tag('h2', get_string('pluginname', 'local_evalfp'), ['class' => 'mb-0']);
 echo html_writer::end_div();

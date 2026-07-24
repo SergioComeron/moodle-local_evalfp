@@ -56,7 +56,7 @@ $controls = '';
 if ($evaluationselector['evaluations']) {
     $baseurl = new moodle_url('/local/evalfp/course/assessment/index.php', ['courseid' => $courseid]);
     $select = new single_select($baseurl, 'evaluationid', $options, $selectedevaluationid, null);
-    $select->set_label(get_string('common_evaluation_period', 'local_evalfp'), ['class' => 'mr-2']);
+    $select->set_label(get_string('common_evaluation_period', 'local_evalfp'), ['class' => 'mr-2 me-2']);
     $controls = html_writer::tag('div', $OUTPUT->render($select), ['class' => 'navitem align-self-center']);
 }
 local_evalfp_start_course_layout($courseid, 'assessment', '', $controls);

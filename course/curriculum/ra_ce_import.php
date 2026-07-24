@@ -130,7 +130,7 @@ if ($data = $mform->get_data()) {
             echo local_evalfp_ra_ce_import_render_preview($parsed);
 
             echo html_writer::start_div('d-flex justify-content-end');
-            echo html_writer::link($url, get_string('back'), ['class' => 'btn btn-secondary mr-2']);
+            echo html_writer::link($url, get_string('back'), ['class' => 'btn btn-secondary mr-2 me-2']);
             if (!$parsed['errors']) {
                 echo html_writer::start_tag('form', ['method' => 'post', 'action' => new moodle_url(
                     '/local/evalfp/course/curriculum/ra_ce_import.php',
@@ -161,7 +161,7 @@ if ($data = $mform->get_data()) {
     // Initial upload screen.
     echo html_writer::div(get_string('import_ra_ce_intro', 'local_evalfp'), 'text-muted mb-3');
     echo html_writer::start_div('card mb-3');
-    echo html_writer::div(get_string('import_ra_ce_format_title', 'local_evalfp'), 'card-header font-weight-bold');
+    echo html_writer::div(get_string('import_ra_ce_format_title', 'local_evalfp'), 'card-header font-weight-bold fw-bold');
     echo html_writer::start_div('card-body');
     echo html_writer::tag('p', get_string('import_ra_ce_format_help', 'local_evalfp'), ['class' => 'mb-2']);
     echo html_writer::start_tag('ul', ['class' => 'mb-0']);
