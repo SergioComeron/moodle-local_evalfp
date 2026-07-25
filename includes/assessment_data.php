@@ -62,10 +62,29 @@ function local_evalfp_get_assessment_evaluation_options(int $courseid, int $eval
 }
 
 /**
+ * Normalises a raw grade to a 0..100 percentage over the grade item's real range.
+ *
+ * A grade item's scale does not necessarily start at 0, so the achievement is
+ * measured relative to (grademax - grademin) rather than to grademax alone.
+ *
+ * @param float $finalgrade Raw final grade.
+ * @param float $grademax Maximum grade of the item.
+ * @param float $grademin Minimum grade of the item.
+ * @return float|null Percentage, or null when the range is not usable.
+ */
+function local_evalfp_grade_to_percentage(float $finalgrade, float $grademax, float $grademin): ?float {
+    $range = $grademax - $grademin;
+    if ($range <= 0) {
+        return null;
+    }
+    return ($finalgrade - $grademin) / $range * 100.0;
+}
+
+/**
  * Returns normalised grade percentages by user and evidence item.
  *
- * Raw Moodle grades are converted to percentages using each grade item's
- * maximum grade. Missing grades are intentionally omitted.
+ * Raw Moodle grades are converted to percentages over each grade item's real
+ * range (grademax - grademin). Missing grades are intentionally omitted.
  *
  * @param array $users Users indexed by user ID.
  * @param array $evidences Evidence grade items indexed by grade item ID.
@@ -92,10 +111,18 @@ function local_evalfp_get_assessment_grade_percentages(array $users, array $evid
     foreach ($grades as $grade) {
         $gradeitemid = (int)$grade->itemid;
         $evidence = $evidences[$gradeitemid] ?? null;
-        if ($grade->finalgrade === null || !$evidence || (float)$evidence->grademax <= 0) {
+        if ($grade->finalgrade === null || !$evidence) {
             continue;
         }
-        $gradesbyusergi[(int)$grade->userid][$gradeitemid] = (float)$grade->finalgrade / (float)$evidence->grademax * 100.0;
+        $pct = local_evalfp_grade_to_percentage(
+            (float)$grade->finalgrade,
+            (float)$evidence->grademax,
+            (float)($evidence->grademin ?? 0)
+        );
+        if ($pct === null) {
+            continue;
+        }
+        $gradesbyusergi[(int)$grade->userid][$gradeitemid] = $pct;
     }
 
     return $gradesbyusergi;
@@ -463,10 +490,14 @@ function local_evalfp_build_individual_assessment_report_vm(
     $gradepct = static function (int $gradeitemid) use ($gradesbygi, $evidences): ?float {
         $final = $gradesbygi[$gradeitemid] ?? null;
         $evidence = $evidences[$gradeitemid] ?? null;
-        if ($final === null || !$evidence || (float)$evidence->grademax <= 0) {
+        if ($final === null || !$evidence) {
             return null;
         }
-        return (float)$final / (float)$evidence->grademax * 100.0;
+        return local_evalfp_grade_to_percentage(
+            (float)$final,
+            (float)$evidence->grademax,
+            (float)($evidence->grademin ?? 0)
+        );
     };
 
     $raresults = [$userid => []];

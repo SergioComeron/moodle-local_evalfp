@@ -104,7 +104,7 @@ function local_evalfp_get_course_evidences(int $courseid): array {
 
     $gradeitems = $DB->get_records_sql("
         SELECT gi.id, gi.courseid, gi.categoryid, gi.itemtype, gi.itemmodule, gi.iteminstance, gi.itemname,
-               gi.grademax, gi.gradetype, gi.hidden, gi.sortorder
+               gi.grademax, gi.grademin, gi.gradetype, gi.hidden, gi.sortorder
           FROM {grade_items} gi
          WHERE gi.courseid = :courseid
            AND gi.itemtype <> 'course'
