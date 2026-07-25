@@ -86,7 +86,8 @@ function local_evalfp_get_assessment_grade_percentages(array $users, array $evid
     $sql = "SELECT gg.id, gg.userid, gg.itemid, gg.finalgrade
               FROM {grade_grades} gg
              WHERE gg.itemid {$gisql}
-               AND gg.userid {$usersql}";
+               AND gg.userid {$usersql}
+               AND gg.excluded = 0";
     $grades = $DB->get_records_sql($sql, array_merge($giparams, $userparams));
 
     foreach ($grades as $grade) {
@@ -453,7 +454,8 @@ function local_evalfp_build_individual_assessment_report_vm(
         $sql = "SELECT itemid, finalgrade
                   FROM {grade_grades}
                  WHERE userid = :userid
-                   AND itemid {$in}";
+                   AND itemid {$in}
+                   AND excluded = 0";
         $grades = $DB->get_records_sql($sql, $params);
         foreach ($grades as $grade) {
             $gradesbygi[(int)$grade->itemid] = $grade->finalgrade;
