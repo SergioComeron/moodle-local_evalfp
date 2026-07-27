@@ -67,8 +67,8 @@ define([], function() {
         }
 
         totalNode.textContent = formatPercent(total);
-        totalNode.classList.remove('badge-success', 'badge-warning', 'badge-danger');
-        totalNode.classList.add(validTotal ? 'badge-success' : 'badge-warning');
+        totalNode.classList.remove('badge-success', 'badge-warning', 'badge-danger', 'bg-success', 'bg-warning', 'bg-danger', 'text-dark');
+        totalNode.classList.add(...(validTotal ? ['badge-success', 'bg-success'] : ['badge-warning', 'bg-warning', 'text-dark']));
     };
 
     /**
