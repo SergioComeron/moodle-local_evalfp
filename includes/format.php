@@ -108,7 +108,10 @@ function local_evalfp_format_grade_badge(?float $val): string {
     if ($val === null) {
         return html_writer::span('&ndash;', 'text-muted');
     }
-    return html_writer::span(local_evalfp_format_percent($val), local_evalfp_get_grade_text_class($val) . ' font-weight-bold fw-bold');
+    return html_writer::span(
+        local_evalfp_format_percent($val),
+        local_evalfp_get_grade_text_class($val) . ' font-weight-bold fw-bold'
+    );
 }
 
 /**

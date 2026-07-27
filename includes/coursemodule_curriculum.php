@@ -137,9 +137,11 @@ function local_evalfp_render_coursemodule_curriculum_block(int $courseid, int $c
     foreach ($groups as $ra) {
         $ces = '';
         foreach ($ra['ces'] as $ce) {
-            $ces .= html_writer::span(local_evalfp_format_ce_code($ra['code'], $ce->cecode), 'badge badge-secondary bg-secondary mr-2 me-2 mb-1', [
-                'title' => format_string($ce->cedescription),
-            ]);
+            $ces .= html_writer::span(
+                local_evalfp_format_ce_code($ra['code'], $ce->cecode),
+                'badge badge-secondary bg-secondary mr-2 me-2 mb-1',
+                ['title' => format_string($ce->cedescription)]
+            );
         }
 
         $content .= html_writer::start_div('mb-3');
@@ -366,7 +368,10 @@ function local_evalfp_add_coursemodule_curriculum_elements(int $courseid, Moodle
             $html .= html_writer::empty_tag('input', $attributes);
             $html .= html_writer::tag(
                 'label',
-                html_writer::span(local_evalfp_format_ce_code($ra['code'], $ce->cecode), 'badge badge-secondary bg-secondary mr-2 me-2') .
+                html_writer::span(
+                    local_evalfp_format_ce_code($ra['code'], $ce->cecode),
+                    'badge badge-secondary bg-secondary mr-2 me-2'
+                ) .
                     html_writer::span(format_string($ce->cedescription)),
                 ['class' => 'form-check-label', 'for' => $inputid]
             );
